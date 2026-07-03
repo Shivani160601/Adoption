@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paws & Hearts - Pet Adoption</title>
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f9f3e8;
+            color: #333;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff6b35;
+            border-radius: 10px;
+        }
+
+        /* ===== NAVBAR ===== */
+        header {
+            background-color: #ff6b35;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+        }
+
+        .logo h1 {
+            color: white;
+            font-size: 26px;
+        }
+
+        .logo h1 span {
+            color: #ffe0c8;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffe0c8;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            height: 520px;
+            overflow: hidden;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 40%;
+            filter: brightness(0.55);
+        }
+
+        .hero-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            width: 90%;
+        }
+
+        .hero-text h2 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        .hero-text button {
+            background-color: #ff6b35;
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .hero-text button:hover {
+            background-color: #e55a25;
+            transform: scale(1.05);
+        }
+
+        /* ===== FILTER SECTION ===== */
+        .filter-section {
+            background-color: white;
+            padding: 25px 30px;
+            text-align: center;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+        }
+
+        .filter-section h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+            color: #ff6b35;
+        }
+
+        .filter-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-section input,
+        .filter-section select {
+            padding: 10px 18px;
+            font-size: 15px;
+            border: 2px solid #ff6b35;
+            border-radius: 25px;
+            outline: none;
+            min-width: 180px;
+            transition: box-shadow 0.3s;
+        }
+
+        .filter-section input:focus,
+        .filter-section select:focus {
+            box-shadow: 0 0 0 3px rgba(255,107,53,0.2);
+        }
+
+        .filter-section button {
+            padding: 10px 25px;
+            background-color: #ff6b35;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .filter-section button:hover {
+            background-color: #e55a25;
+        }
+
+        .filter-section button.reset-btn {
+            background-color: #eee;
+            color: #555;
+        }
+
+        .filter-section button.reset-btn:hover {
+            background-color: #ddd;
+        }
+
+        /* ===== PETS SECTION ===== */
+        .pets-section {
+            padding: 50px 30px;
+            text-align: center;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: #ff6b35;
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: #888;
+            margin-bottom: 35px;
+            font-size: 16px;
+        }
+
+        .section-title .underline {
+            width: 60px;
+            height: 4px;
+            background-color: #ff6b35;
+            margin: 10px auto 30px auto;
+            border-radius: 2px;
+        }
+
+        /* Pet Grid */
+        .pets-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 28px;
+        }
+
+        /* Pet Card */
+        .pet-card {
+            background-color: white;
+            border-radius: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 260px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        /* Image Container */
+        .pet-card .img-container {
+            position: relative;
+            height: 210px;
+            overflow: hidden;
+        }
+
+        .pet-card .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .pet-card:hover .img-container img {
+            transform: scale(1.08);
+        }
+
+        /* Status Badge on Image */
+        .pet-card .img-container .status-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-badge.available {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        /* Type tag on image */
+        .pet-card .img-container .type-tag {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background-color: rgba(255,107,53,0.9);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Pet Info */
+        .pet-card .pet-info {
+            padding: 15px 18px;
+            text-align: left;
+        }
+
+        .pet-card .pet-info h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .pet-card .pet-info .breed {
+            color: #ff6b35;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .pet-info .meta {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .pet-info .meta span {
+            font-size: 13px;
+            color: #777;
+            background-color: #f5f5f5;
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+
+        .pet-card .pet-info .description {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .pet-card .adopt-btn {
+            width: 100%;
+            padding: 11px;
+            background-color: #ff6b35;
+            color: white;
+            border: none;
+            font-size: 15px;
+            cursor: pointer;
+            border-radius: 0 0 18px 18px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .pet-card .adopt-btn:hover {
+            background-color: #e55a25;
+        }
+
+        /* No Results */
+        .no-results {
+            display: none;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .no-results img {
+            width: 200px;
+            opacity: 0.5;
+            margin-bottom: 15px;
+        }
+
+        .no-results p {
+            color: #aaa;
+            font-size: 18px;
+        }
+
+        /* ===== STATS ===== */
+        .stats-section {
+            background-color: #ff6b35;
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            text-align: center;
+            color: white;
+        }
+
+        .stat-item h2 {
+            font-size: 46px;
+            font-weight: bold;
+        }
+
+        .stat-item p {
+            font-size: 16px;
+            opacity: 0.85;
+            margin-top: 5px;
+        }
+
+        /* ===== HOW IT WORKS ===== */
+        .how-section {
+            padding: 60px 30px;
+            text-align: center;
+            background-color: white;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .step {
+            width: 200px;
+        }
+
+        .step .step-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ff6b35;
+            margin: 0 auto 15px auto;
+            display: block;
+        }
+
+        .step h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .step p {
+            color: #888;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery-section {
+            padding: 50px 30px;
+            background-color: #f9f3e8;
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: auto auto;
+            gap: 12px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: transform 0.3s, opacity 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.04);
+            opacity: 0.9;
+        }
+
+        .gallery-grid img:first-child {
+            grid-column: span 2;
+            height: 250px;
+        }
+
+        /* ===== FORM SECTION ===== */
+        .contact-section {
+            padding: 60px 30px;
+            background-color: white;
+            text-align: center;
+        }
+
+        .form-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        /* Form left image */
+        .form-image {
+            width: 280px;
+            border-radius: 18px;
+            object-fit: cover;
+            height: 400px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        /* Form box */
+        .contact-form {
+            max-width: 460px;
+            width: 100%;
+            background-color: #f9f3e8;
+            padding: 35px;
+            border-radius: 18px;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .contact-form label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            font-size: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+            font-family: Arial, sans-serif;
+            background-color: white;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            border-color: #ff6b35;
+        }
+
+        .contact-form textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 13px;
+            background-color: #ff6b35;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .contact-form button:hover {
+            background-color: #e55a25;
+            transform: scale(1.02);
+        }
+
+        .success-message {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #222;
+            color: #bbb;
+            padding: 35px 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .footer-brand h2 {
+            color: #ff6b35;
+            margin-bottom: 8px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #bbb;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 5px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ff6b35;
+        }
+
+        .footer-bottom {
+            width: 100%;
+            text-align: center;
+            font-size: 13px;
+            color: #666;
+            border-top: 1px solid #333;
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.65);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background-color: white;
+            border-radius: 20px;
+            max-width: 480px;
+            width: 92%;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to   { transform: scale(1);   opacity: 1; }
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-body h3 {
+            font-size: 26px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .modal-body .modal-breed {
+            color: #ff6b35;
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .modal-body p.modal-desc {
+            color: #777;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .modal-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .detail-box {
+            background-color: #f9f3e8;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .detail-box span {
+            display: block;
+            color: #aaa;
+            font-size: 11px;
+            margin-bottom: 2px;
+        }
+
+        .detail-box strong {
+            color: #333;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-adopt {
+            background-color: #ff6b35;
+            color: white;
+        }
+
+        .btn-adopt:hover {
+            background-color: #e55a25;
+        }
+
+        .btn-close {
+            background-color: #eee;
+            color: #555;
+        }
+
+        .btn-close:hover {
+            background-color: #ddd;
+        }
+
+        /* ===== LOADING SPINNER ===== */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 16px;
+            color: #aaa;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #ff6b35;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 15px auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== BACK TO TOP BUTTON ===== */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #ff6b35;
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 998;
+            transition: transform 0.2s;
+        }
+
+        #backToTop:hover {
+            transform: scale(1.1);
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header>
+    <div class="logo">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=100&q=80"
+             alt="logo dog">
+        <h1>Paws <span>& Hearts</span></h1>
+    </div>
+    <nav>
+        <a href="#pets">Pets</a>
+        <a href="#how">How It Works</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Adopt Now</a>
+    </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=1400&q=80"
+         alt="Happy pets">
+    <div class="hero-text">
+        <h2>Find Your Perfect Companion</h2>
+        <p>Give a homeless pet a loving home. Hundreds of animals are waiting for you!</p>
+        <button onclick="scrollToPets()">Meet Our Pets ↓</button>
+    </div>
+</section>
+
+<!-- ===== FILTER ===== -->
+<section class="filter-section">
+    <h3>🔍 Search for Your Perfect Pet</h3>
+    <div class="filter-row">
+        <input type="text" id="searchInput" placeholder="Search by name..." oninput="filterPets()">
+        <select id="typeFilter" onchange="filterPets()">
+            <option value="all">All Animals</option>
+            <option value="dog">Dogs</option>
+            <option value="cat">Cats</option>
+            <option value="rabbit">Rabbits</option>
+        </select>
+        <select id="ageFilter" onchange="filterPets()">
+            <option value="all">All Ages</option>
+            <option value="young">Young (0-2 yrs)</option>
+            <option value="adult">Adult (3-6 yrs)</option>
+            <option value="senior">Senior (7+ yrs)</option>
+        </select>
+        <select id="genderFilter" onchange="filterPets()">
+            <option value="all">All Genders</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+        <button class="reset-btn" onclick="resetFilters()">Reset</button>
+    </div>
+</section>
+
+<!-- ===== PETS SECTION ===== -->
+<section class="pets-section" id="pets">
+    <div class="section-title">
+        <h2>Pets Available for Adoption</h2>
+        <div class="underline"></div>
+        <p>All pets are vaccinated, health-checked and ready for a forever home!</p>
+    </div>
+
+    <!-- Loading spinner (shown briefly) -->
+    <div class="loading" id="loadingSpinner">
+        <div class="spinner"></div>
+        <p>Loading pets...</p>
+    </div>
+
+    <!-- Pet cards go here -->
+    <div class="pets-grid" id="petsGrid" style="display:none;"></div>
+
+    <!-- No results message -->
+    <div class="no-results" id="noResults">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=300&q=60"
+             alt="No results">
+        <p>No pets found. Try a different search!</p>
+    </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats-section">
+    <div class="stat-item">
+        <h2 id="statAdopted">0</h2>
+        <p>Pets Adopted</p>
+    </div>
+    <div class="stat-item">
+        <h2>150+</h2>
+        <p>Pets Available</p>
+    </div>
+    <div class="stat-item">
+        <h2>10+</h2>
+        <p>Years of Service</p>
+    </div>
+    <div class="stat-item">
+        <h2>500+</h2>
+        <p>Happy Families</p>
+    </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how-section" id="how">
+    <div class="section-title">
+        <h2>How It Works</h2>
+        <div class="underline"></div>
+        <p>Adopting a pet is simple. Follow these easy steps!</p>
+    </div>
+    <div class="steps">
+        <div class="step">
+            <img class="step-icon"
+                 src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=200&q=80"
+                 alt="Browse">
+            <h3>1. Browse Pets</h3>
+            <p>Search through our available pets and find the one you connect with.</p>
+        </div>
+        <div class="step">
+            <img class="step-icon"
+                 src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=200&q=80"
+                 alt="Apply">
+            <h3>2. Apply Online</h3>
+            <p>Fill out our simple adoption application form below.</p>
+        </div>
+        <div class="step">
+            <img class="step-icon"
+                 src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=200&q=80"
+                 alt="Meet">
+            <h3>3. Meet & Greet</h3>
+            <p>Come visit the shelter and spend time with your new friend.</p>
+        </div>
+        <div class="step">
+            <img class="step-icon"
+                 src="https://images.unsplash.com/photo-1560807707-8cc77767d783?w=200&q=80"
+                 alt="Home">
+            <h3>4. Take Home</h3>
+            <p>Complete the paperwork and bring your new pet home!</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="gallery-section" id="gallery">
+    <div class="section-title">
+        <h2>Happy Moments</h2>
+        <div class="underline"></div>
+        <p>Our adopted pets in their forever homes</p>
+    </div>
+    <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1601979031925-424e53b6caaa?w=600&q=80"
+             alt="Gallery 1" onclick="openGalleryImg(this.src)">
+        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400&q=80"
+             alt="Gallery 2" onclick="openGalleryImg(this.src)">
+        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&q=80"
+             alt="Gallery 3" onclick="openGalleryImg(this.src)">
+        <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=400&q=80"
+             alt="Gallery 4" onclick="openGalleryImg(this.src)">
+        <img src="https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=400&q=80"
+             alt="Gallery 5" onclick="openGalleryImg(this.src)">
+        <img src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=400&q=80"
+             alt="Gallery 6" onclick="openGalleryImg(this.src)">
+        <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=400&q=80"
+             alt="Gallery 7" onclick="openGalleryImg(this.src)">
+    </div>
+</section>
+
+<!-- ===== ADOPTION FORM ===== -->
+<section class="contact-section" id="contact">
+    <div class="section-title">
+        <h2>Adoption Application</h2>
+        <div class="underline"></div>
+        <p>Interested in adopting? Fill out the form and we'll contact you within 24 hours!</p>
+    </div>
+
+    <div class="form-wrapper">
+        <!-- Image beside form -->
+        <img class="form-image"
+             src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&q=80"
+             alt="Dog waiting">
+
+        <!-- The Form -->
+        <div class="contact-form">
+            <label>Full Name *</label>
+            <input type="text" id="fullName" placeholder="e.g. John Smith">
+
+            <label>Email Address *</label>
+            <input type="email" id="email" placeholder="e.g. john@email.com">
+
+            <label>Phone Number *</label>
+            <input type="tel" id="phone" placeholder="e.g. 555-123-4567">
+
+            <label>Choose a Pet *</label>
+            <select id="petChoice">
+                <option value="">-- Select a Pet --</option>
+                <option value="Buddy">Buddy (Golden Retriever)</option>
+                <option value="Luna">Luna (Tabby Cat)</option>
+                <option value="Max">Max (Labrador Mix)</option>
+                <option value="Bella">Bella (Holland Lop Rabbit)</option>
+                <option value="Charlie">Charlie (Beagle)</option>
+                <option value="Mochi">Mochi (Persian Cat)</option>
+                <option value="Rocky">Rocky (Bulldog)</option>
+                <option value="Daisy">Daisy (Shih Tzu)</option>
+            </select>
+
+            <label>Tell Us About Yourself</label>
+            <textarea id="message"
+                      placeholder="Tell us about your home, lifestyle and why you want to adopt..."></textarea>
+
+            <button onclick="submitForm()">Submit Application →</button>
+
+            <div class="success-message" id="successMessage">
+                🎉 Application submitted successfully! We'll contact you within 24 hours.
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-brand">
+        <h2>🐾 Paws & Hearts</h2>
+        <p>We connect loving families<br>with animals in need.<br>Every pet deserves a home.</p>
+    </div>
+    <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#pets">Available Pets</a>
+        <a href="#how">How It Works</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Adopt Now</a>
+    </div>
+    <div class="footer-links">
+        <h4>Contact Us</h4>
+        <a href="#">📍 123 Pet Street, Animal City</a>
+        <a href="#">📞 (555) 123-4567</a>
+        <a href="#">✉️ hello@pawshearts.com</a>
+        <a href="#">🕐 Mon-Sat: 9am - 6pm</a>
+    </div>
+    <div class="footer-bottom">
+        Made with ❤️ for animals | © 2024 Paws & Hearts. All Rights Reserved.
+    </div>
+</footer>
+
+<!-- ===== PET DETAIL MODAL ===== -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <img class="modal-img" id="modalImg" src="" alt="Pet">
+        <div class="modal-body">
+            <h3 id="modalName"></h3>
+            <p class="modal-breed" id="modalBreed"></p>
+            <p class="modal-desc" id="modalDesc"></p>
+            <div class="modal-details-grid">
+                <div class="detail-box">
+                    <span>Age</span>
+                    <strong id="modalAge"></strong>
+                </div>
+                <div class="detail-box">
+                    <span>Gender</span>
+                    <strong id="modalGender"></strong>
+                </div>
+                <div class="detail-box">
+                    <span>Status</span>
+                    <strong id="modalStatus"></strong>
+                </div>
+                <div class="detail-box">
+                    <span>Vaccinated</span>
+                    <strong>Yes ✅</strong>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn-adopt" onclick="scrollToForm()">Adopt Me!</button>
+                <button class="btn-close" onclick="closeModal()">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== GALLERY IMAGE MODAL ===== -->
+<div class="modal-overlay" id="galleryModal"
+     onclick="document.getElementById('galleryModal').classList.remove('active')">
+    <div style="max-width:700px; width:95%;">
+        <img id="galleryModalImg" src="" alt="Gallery"
+             style="width:100%; border-radius:15px; max-height:85vh; object-fit:contain;">
+    </div>
+</div>
+
+<!-- Back to top button -->
+<button id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+
+    // =============================================
+    // PET DATA - All our pets with real image URLs
+    // =============================================
+    const pets = [
+        {
+            id: 1,
+            name: "Buddy",
+            type: "dog",
+            age: "young",
+            ageText: "2 years",
+            gender: "Male",
+            breed: "Golden Retriever",
+            description: "Friendly, loves fetch and cuddles. Great with kids and other pets!",
+            image: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&q=80",
+            status: "available"
+        },
+        {
+            id: 2,
+            name: "Luna",
+            type: "cat",
+            age: "adult",
+            ageText: "4 years",
+            gender: "Female",
+            breed: "Tabby Mix",
+            description: "Calm and gentle. Loves sunny windowsills and slow mornings.",
+            image: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400&q=80",
+            status: "available"
+        },
+        {
+            id: 3,
+            name: "Max",
+            type: "dog",
+            age: "young",
+            ageText: "1 year",
+            gender: "Male",
+            breed: "Labrador Mix",
+            description: "Energetic and playful pup. Perfect for active families!",
+            image: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&q=80",
+            status: "pending"
+        },
+        {
+            id: 4,
+            name: "Bella",
+            type: "rabbit",
+            age: "young",
+            ageText: "1.5 years",
+            gender: "Female",
+            breed: "Holland Lop",
+            description: "Gentle and quiet. Loves fresh vegetables and soft petting.",
+            image: "https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=400&q=80",
+            status: "available"
+        },
+        {
+            id: 5,
+            name: "Charlie",
+            type: "dog",
+            age: "senior",
+            ageText: "8 years",
+            gender: "Male",
+            breed: "Beagle",
+            description: "Calm senior dog who loves slow walks and warm laps.",
+            image: "https://images.unsplash.com/photo-1548767797-d8c844163c4c?w=400&q=80",
+            status: "available"
+        },
+        {
+            id: 6,
+            name: "Mochi",
+            type: "cat",
+            age: "young",
+            ageText: "6 months",
+            gender: "Female",
+            breed: "Persian Mix",
+            description: "Playful kitten full of curiosity. Always up for an adventure!",
+            image: "https://images.unsplash.com/photo-1574158622682-e40e69881006?w=400&q=80",
+            status: "available"
+        },
+        {
+            id: 7,
+            name: "Rocky",
+            type: "dog",
+            age: "adult",
+            ageText: "3 years",
+            gender: "Male",
+            breed: "Bulldog",
+            description: "Chill and lovable. Enjoys lounging and short playtime.",
+            image: "https://images.unsplash.com/photo-1517849845537-4d257902454a?w=400&q=80",
+            status: "available"
+        },
+        {
+            id: 8,
+            name: "Daisy",
+            type: "dog",
+            age: "young",
+            ageText: "2 years",
+            gender: "Female",
+            breed: "Shih Tzu",
+            description: "Adorable and friendly. Loves people and warm hugs!",
+            image: "https://images.unsplash.com/photo-1560807707-8cc77767d783?w=400&q=80",
+            status: "available"
+        }
+    ];
+
+    // =============================================
+    // DISPLAY PETS - Creates pet cards on the page
+    // =============================================
+    function displayPets(petList) {
+        const grid       = document.getElementById("petsGrid");
+        const noResults  = document.getElementById("noResults");
+
+        // Clear old cards
+        grid.innerHTML = "";
+
+        // If nothing found
+        if (petList.length === 0) {
+            grid.style.display = "none";
+            noResults.style.display = "block";
+            return;
+        }
+
+        noResults.style.display = "none";
+        grid.style.display = "flex";
+
+        // Build a card for each pet
+        petList.forEach(function(pet) {
+
+            const card = document.createElement("div");
+            card.className = "pet-card";
+
+            // Choose badge style
+            const badgeClass = pet.status === "available" ? "available" : "pending";
+            const badgeText  = pet.status === "available" ? "✅ Available" : "⏳ Pending";
+
+            // Capitalize type for display
+            const typeLabel = pet.type.charAt(0).toUpperCase() + pet.type.slice(1);
+
+            card.innerHTML = `
+                <div class="img-container">
+                    <img src="${pet.image}" alt="${pet.name}"
+                         onerror="this.src='https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=400&q=60'">
+                    <span class="status-badge ${badgeClass}">${badgeText}</span>
+                    <span class="type-tag">${typeLabel}</span>
+                </div>
+                <div class="pet-info">
+                    <h3>${pet.name}</h3>
+                    <p class="breed">${pet.breed}</p>
+                    <div class="meta">
+                        <span>🎂 ${pet.ageText}</span>
+                        <span>⚤ ${pet.gender}</span>
+                    </div>
+                    <p class="description">${pet.description}</p>
+                </div>
+                <button class="adopt-btn" onclick="openModal(${pet.id})">
+                    Learn More & Adopt →
+                </button>
+            `;
+
+            grid.appendChild(card);
+        });
+    }
+
+    // =============================================
+    // FILTER PETS - Runs when user uses filters
+    // =============================================
+    function filterPets() {
+        const searchText   = document.getElementById("searchInput").value.toLowerCase();
+        const typeFilter   = document.getElementById("typeFilter").value;
+        const ageFilter    = document.getElementById("ageFilter").value;
+        const genderFilter = document.getElementById("genderFilter").value;
+
+        const filtered = pets.filter(function(pet) {
+            const matchName   = pet.name.toLowerCase().includes(searchText);
+            const matchType   = typeFilter === "all"   || pet.type   === typeFilter;
+            const matchAge    = ageFilter === "all"    || pet.age    === ageFilter;
+            const matchGender = genderFilter === "all" || pet.gender === genderFilter;
+
+            return matchName && matchType && matchAge && matchGender;
+        });
+
+        displayPets(filtered);
+    }
+
+    // =============================================
+    // RESET FILTERS
+    // =============================================
+    function resetFilters() {
+        document.getElementById("searchInput").value   = "";
+        document.getElementById("typeFilter").value    = "all";
+        document.getElementById("ageFilter").value     = "all";
+        document.getElementById("genderFilter").value  = "all";
+        displayPets(pets);
+    }
+
+    // =============================================
+    // OPEN PET MODAL
+    // =============================================
+    function openModal(petId) {
+        // Find pet by id
+        const pet = pets.find(function(p) { return p.id === petId; });
+
+        // Fill modal fields
+        document.getElementById("modalImg").src       = pet.image;
+        document.getElementById("modalName").textContent   = pet.name;
+        document.getElementById("modalBreed").textContent  = pet.breed;
+        document.getElementById("modalDesc").textContent   = pet.description;
+        document.getElementById("modalAge").textContent    = pet.ageText;
+        document.getElementById("modalGender").textContent = pet.gender;
+        document.getElementById("modalStatus").textContent =
+            pet.status === "available" ? "Available ✅" : "Pending ⏳";
+
+        // Show modal
+        document.getElementById("modalOverlay").classList.add("active");
+
+        // Stop page scrolling when modal is open
+        document.body.style.overflow = "hidden";
+    }
+
+    // =============================================
+    // CLOSE PET MODAL
+    // =============================================
+    function closeModal() {
+        document.getElementById("modalOverlay").classList.remove("active");
+        document.body.style.overflow = "";
+    }
+
+    // Close modal when clicking dark background
+    document.getElementById("modalOverlay").addEventListener("click", function(e) {
+        if (e.target === this) {
+            closeModal();
+        }
+    });
+
+    // =============================================
+    // OPEN GALLERY IMAGE
+    // =============================================
+    function openGalleryImg(src) {
+        document.getElementById("galleryModalImg").src = src;
+        document.getElementById("galleryModal").classList.add("active");
+    }
+
+    // =============================================
+    // SCROLL HELPERS
+    // =============================================
+    function scrollToPets() {
+        document.getElementById("pets").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function scrollToForm() {
+        closeModal();
+        setTimeout(function() {
+            document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+        }, 300);
+    }
+
+    // =============================================
+    // SUBMIT FORM - Validate and show success
+    // =============================================
+    function submitForm() {
+        const name    = document.getElementById("fullName").value.trim();
+        const email   = document.getElementById("email").value.trim();
+        const phone   = document.getElementById("phone").value.trim();
+        const pet     = document.getElementById("petChoice").value;
+        const message = document.getElementById("message").value.trim();
+
+        // Check required fields
+        if (!name || !email || !phone || !pet) {
+            alert("⚠️ Please fill in all required fields marked with *");
+            return;
+        }
+
+        // Basic email check
+        if (!email.includes("@") || !email.includes(".")) {
+            alert("⚠️ Please enter a valid email address!");
+            return;
+        }
+
+        // Basic phone check - must have at least 7 digits
+        const digits = phone.replace(/\D/g, "");
+        if (digits.length < 7) {
+            alert("⚠️ Please enter a valid phone number!");
+            return;
+        }
+
+        // Show success message
+        document.getElementById("successMessage").style.display = "block";
+
+        // Clear the form fields
+        document.getElementById("fullName").value  = "";
+        document.getElementById("email").value     = "";
+        document.getElementById("phone").value     = "";
+        document.getElementById("petChoice").value = "";
+        document.getElementById("message").value   = "";
+
+        // Scroll to see the success message
+        document.getElementById("successMessage").scrollIntoView({ behavior: "smooth" });
+
+        // Hide the success message after 6 seconds
+        setTimeout(function() {
+            document.getElementById("successMessage").style.display = "none";
+        }, 6000);
+    }
+
+    // =============================================
+    // ANIMATED COUNTER - Counts up a number
+    // =============================================
+    function animateCounter(elementId, target, speed) {
+        let count = 0;
+        const el = document.getElementById(elementId);
+
+        const timer = setInterval(function() {
+            count += Math.ceil(target / 80);
+            if (count >= target) {
+                el.textContent = target + "+";
+                clearInterval(timer);
+            } else {
+                el.textContent = count + "+";
+            }
+        }, speed);
+    }
+
+    // =============================================
+    // BACK TO TOP BUTTON - Show/hide on scroll
+    // =============================================
+    window.addEventListener("scroll", function() {
+        const btn = document.getElementById("backToTop");
+        if (window.scrollY > 400) {
+            btn.style.display = "block";
+        } else {
+            btn.style.display = "none";
+        }
+    });
+
+    // =============================================
+    // KEYBOARD - Close modal with Escape key
+    // =============================================
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") {
+            closeModal();
+            document.getElementById("galleryModal").classList.remove("active");
+        }
+    });
+
+    // =============================================
+    // START PAGE - Run when page loads
+    // =============================================
+
+    // Show loading spinner for 1 second then show pets
+    setTimeout(function() {
+        document.getElementById("loadingSpinner").style.display = "none";
+        displayPets(pets);
+        animateCounter("statAdopted", 1240, 15);
+    }, 1000);
+
+</script>
+</body>
+</html>
